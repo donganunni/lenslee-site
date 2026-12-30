@@ -171,10 +171,10 @@ for(const selector of ['#reviews','#live','.process-intro','.features','.faq']){
 const signupRows=[['김*호','KT','가입완료'],['박*순','SK','추가상담'],['이*윤','SK','진행중'],['김*연','KT','추가상담'],['최*원','LG','가입완료'],['장*민','LG헬로비전','일정확인'],['정*호','KT','가입완료'],['송*희','SK','추가상담'],['윤*진','LG','일정확인'],['한*수','KT','가입완료']];
 const ticker=document.getElementById('tickerTrack');function statusClass(s){return s==='가입완료'?'done':s==='일정확인'?'plan':'wait'}function rowsMarkup(rows,hidden){return rows.map(r=>`<tr${hidden?' aria-hidden="true"':''}><td>${r[0]}</td><td>${r[1]}</td><td><span class="status ${statusClass(r[2])}">${r[2]}</span></td></tr>`).join('')}ticker.innerHTML=rowsMarkup(signupRows)+rowsMarkup(signupRows,true);
 const reviewData=[
-  {loc:'서울 중랑구 · KT 500MB', title:'예시) 사은품도 챙기고 설치도 빨랐어요!', body:'다른 곳보다 조건을 깔끔하게 비교해 주셨고, 일정도 바로 맞춰 주셨어요.', tags:['🎁 혜택이 명확해요','⚡ 빠르게 설치해줘요'], img:'rev1.jpg'},
-  {loc:'경기 수원시 · 스카이라이프 500MB', title:'예시) 알뜰인터넷으로 요금을 확 줄였어요!', body:'원룸이라 비싼 요금제가 아까웠는데 딱 맞는 상품으로 찾아주셨어요.', tags:['💰 요금이 저렴해요','📅 일정을 맞춰줘요'], img:'rev2.jpg'},
-  {loc:'인천 부평구 · LG U+ 1GB + TV', title:'예시) 개통 후에도 끝까지 챙겨주시네요!', body:'설치비랑 결합 할인까지 처음부터 다 알려주셔서 편했어요.', tags:['📞 상담이 친절해요','✅ 개통 후에도 챙겨줘요'], img:'rev3.jpg'},
-  {loc:'경기 남양주시 · SK 500MB + TV', title:'예시) 복잡한 결합 조건이 한눈에 정리됐어요!', body:'본사 상품이랑 결합 조건을 숨김없이 설명해 주셔서 고민 없이 바로 진행했습니다.', tags:['🎁 혜택이 명확해요','👍 추천해요'], img:''}
+  {loc:'서울 중랑구 · KT 500MB', title:'사은품도 챙기고 설치도 빨랐어요!', body:'다른 곳보다 조건을 깔끔하게 비교해 주셨고, 일정도 바로 맞춰 주셨어요.', tags:['🎁 혜택이 명확해요','⚡ 빠르게 설치해줘요'], img:'rev1.jpg'},
+  {loc:'경기 수원시 · 스카이라이프 500MB', title:'알뜰인터넷으로 요금을 확 줄였어요!', body:'원룸이라 비싼 요금제가 아까웠는데 딱 맞는 상품으로 찾아주셨어요.', tags:['💰 요금이 저렴해요','📅 일정을 맞춰줘요'], img:'rev2.jpg'},
+  {loc:'인천 부평구 · LG U+ 1GB + TV', title:'개통 후에도 끝까지 챙겨주시네요!', body:'설치비랑 결합 할인까지 처음부터 다 알려주셔서 편했어요.', tags:['📞 상담이 친절해요','✅ 개통 후에도 챙겨줘요'], img:'rev3.jpg'},
+  {loc:'경기 남양주시 · SK 500MB + TV', title:'복잡한 결합 조건이 한눈에 정리됐어요!', body:'본사 상품이랑 결합 조건을 숨김없이 설명해 주셔서 고민 없이 바로 진행했습니다.', tags:['🎁 혜택이 명확해요','👍 추천해요'], img:''}
 ];
 const reviewTrack=document.getElementById('reviewTrack');
 const reviewMarkup=(r,dup)=>`<article class="review-card"${dup?' aria-hidden="true"':''}><div class="review-top"><span><span class="review-badge">REVIEW</span>${r.loc}</span><span class="stars">★★★★★</span></div><div class="${r.img?'review-card-flex':''}">${r.img?`<img class="review-thumb" src="${r.img}" alt="상담 후기 이미지" loading="lazy" width="84" height="84">`:''}<div class="review-content"><h3>${r.title}</h3><p>${r.body}</p><div class="review-tags">${r.tags.map(t=>`<span class="review-tag">${t}</span>`).join('')}</div></div></div></article>`;
